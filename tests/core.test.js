@@ -5,7 +5,7 @@ const O = require('../app/core.js');
 
 test('redact: replaces secrets and personal data, restore undoes it', () => {
   const text = [
-    'راسلني على omar@example.com أو 0551234567.',
+    'راسلني على omar@example.com أو 0500000000.',
     'المفتاح sk-abcdefghijklmnopqrstuvwxyz123456 والخادم 192.168.1.10',
     'الآيبان SA03 8000 0000 6080 1016 7519 والبطاقة 4111 1111 1111 1111',
     'نفس الإيميل مرة ثانية: omar@example.com',
@@ -14,7 +14,7 @@ test('redact: replaces secrets and personal data, restore undoes it', () => {
   assert.equal(r.counts.EMAIL, 2);
   assert.equal(Object.keys(r.map).filter(k => k.startsWith('[EMAIL')).length, 1, 'same value, same placeholder');
   for (const type of ['PHONE', 'API_KEY', 'IPV4', 'IBAN', 'CARD']) assert.equal(r.counts[type], 1, type);
-  for (const secret of ['omar@example.com', '0551234567', 'sk-abc', '192.168.1.10', '4111', '8000 0000']) {
+  for (const secret of ['omar@example.com', '0500000000', 'sk-abc', '192.168.1.10', '4111', '8000 0000']) {
     assert.ok(!r.text.includes(secret), `leaked: ${secret}`);
   }
   assert.equal(O.restore(r.text, r.map), text);
@@ -32,7 +32,7 @@ test('redact: Saudi ID, Arabic-Indic digits, custom terms, type filter', () => {
   assert.equal(ar.map['[PHONE_1]'], '٠٥٥١٢٣٤٥٦٧');
   const c = O.redact('مشروع Falcon مع شركة أرامكو', { custom: ['falcon', 'أرامكو'] });
   assert.equal(c.text, 'مشروع [CUSTOM_1] مع شركة [CUSTOM_2]');
-  assert.equal(O.redact('a@b.co 0551234567', { types: ['EMAIL'] }).text, '[EMAIL_1] 0551234567');
+  assert.equal(O.redact('a@example.com 0500000000', { types: ['EMAIL'] }).text, '[EMAIL_1] 0500000000');
   assert.equal(O.redact('https://x.com/a').total, 0, 'URLs are opt-in');
 });
 

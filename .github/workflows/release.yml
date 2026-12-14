@@ -44,9 +44,6 @@ jobs:
           - os: windows-latest
             built: dist/odda.exe
             asset: odda-windows.exe
-          - os: macos-latest
-            built: dist/odda
-            asset: odda-macos
           - os: ubuntu-latest
             built: dist/odda
             asset: odda-linux

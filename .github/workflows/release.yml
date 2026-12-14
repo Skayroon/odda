@@ -1,0 +1,51 @@
+name: Release
+
+# Push a tag like v1.0.0 to build the downloadable programs and attach them to a release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/core.test.js
+
+  build:
+    needs: test
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            built: dist/odda.exe
+            asset: odda-windows.exe
+          - os: macos-latest
+            built: dist/odda
+            asset: odda-macos
+          - os: ubuntu-latest
+            built: dist/odda
+            asset: odda-linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --name odda --add-data "app:app" odda.py
+      - name: Upload to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cp "${{ matrix.built }}" "${{ matrix.asset }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes || true
+          gh release upload "$TAG" "${{ matrix.asset }}" --clobber

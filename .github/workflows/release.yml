@@ -18,9 +18,27 @@ jobs:
           node-version: 22
       - run: node --test tests/core.test.js
 
+  # The no-install download: unzip and open index.html in any browser.
+  zip:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the app and upload it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir odda
+          cp -r app/. odda/
+          zip -r odda.zip odda
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes || true
+          gh release upload "$TAG" odda.zip --clobber
+
   build:
     needs: test
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: windows-latest

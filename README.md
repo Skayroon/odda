@@ -8,17 +8,25 @@
 
 ## التحميل
 
+### ⬇️ [حمّل odda.zip](https://github.com/Skayroon/odda/releases/latest/download/odda.zip)
+
+1. حمّل الملف وفك الضغط.
+2. افتح المجلد `odda` واضغط مرتين على `index.html`.
+
+تنفتح الأدوات في متصفحك وتشتغل بدون إنترنت. ما فيه تثبيت ولا تحذيرات حماية، ويشتغل على ويندوز وماك ولينكس.
+
+أو جرّبه مباشرة بدون تحميل: **https://skayroon.github.io/odda/**
+
+### ملف تشغيل واحد (اختياري)
+
 | النظام | الملف |
 |---|---|
 | ويندوز | [odda-windows.exe](https://github.com/Skayroon/odda/releases/latest/download/odda-windows.exe) |
-| ماك | [odda-macos](https://github.com/Skayroon/odda/releases/latest/download/odda-macos) |
 | لينكس | [odda-linux](https://github.com/Skayroon/odda/releases/latest/download/odda-linux) |
 
 شغّل الملف، وتنفتح لك الأدوات في المتصفح على عنوان محلي (`127.0.0.1`). خلّ نافذة البرنامج مفتوحة وأنت تشتغل، وسكّرها لما تخلص.
 
-> البرنامج غير موقّع رقمياً، فقد يظهر تحذير من ويندوز (SmartScreen) أو ماك (Gatekeeper) عند أول تشغيل. الشيفرة كلها مفتوحة هنا وتقدر تبنيه بنفسك من المصدر.
-
-أو جرّبه بدون تحميل: **https://skayroon.github.io/odda/**
+> ملفات التشغيل غير موقّعة رقمياً، فويندوز قد يحذّر منها (SmartScreen) أو يحظرها تماماً (Smart App Control). إذا صار معك كذا استخدم `odda.zip` فوق.
 
 ## الأدوات
 
